@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pemantau Kepatuhan Muka Air Gambut</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Pemantau kepatuhan muka air gambut</h1>
+  <p>Sabangau, Kalimantan Tengah. Batas kritis −0,4 m (PP No. 57 Tahun 2016). Bukan alat peringatan resmi.</p>
+</header>
+<main>
+  <section class="utama">
+    <p id="persen" role="status">Memuat data…</p>
+    <p id="ringkas"></p>
+    <div id="pita" aria-label="Kelas risiko per hari"></div>
+    <p class="kecil">Satu garis = satu hari, warna = kelas risiko.</p>
+  </section>
+
+  <section>
+    <h2>Data dan imputasi</h2>
+    <label>Variabel <select id="var">
+      <option value="wt">Muka air tanah (m)</option><option value="sm">Kelembapan tanah</option>
+      <option value="rf">Curah hujan</option><option value="temp">Suhu permukaan (°C)</option></select></label>
+    <label>Metode <select id="metode"><option value="linier">Interpolasi linier</option><option value="spline">Spline kubik</option></select></label>
+    <div id="grafik"></div>
+    <p class="kecil">Garis: data. Titik merah: nilai hilang yang diisi. Garis putus merah: ambang −0,4 m.</p>
+    <details><summary>Tabel data</summary><div class="gulir" id="tabel"></div></details>
+    <button id="ekspor">Unduh hasil (CSV)</button>
+  </section>
+
+  <section>
+    <h2>Evaluasi imputasi</h2>
+    <p>10% nilai diketahui disembunyikan acak, lalu diisi ulang. Rata-rata 30 percobaan.</p>
+    <div class="gulir" id="galat"></div>
+  </section>
+
+  <section>
+    <h2>Periode pelanggaran</h2>
+    <label>Tampilkan hari di bawah <select id="ambang">
+      <option value="-0.4">−0,40 m (regulasi)</option><option value="-0.65">−0,65 m (analisis)</option>
+      <option value="-0.9">−0,90 m (analisis)</option></select></label>
+    <div class="gulir" id="periode"></div>
+  </section>
+
+  <section>
+    <h2>Proyeksi 4 hari</h2>
+    <p>Regresi linier pada 7 hari terakhir: sederhana, mudah dijelaskan, dan mengikuti tren terbaru. Kelembapan dan hujan dianggap tetap.</p>
+    <div class="gulir" id="proyeksi"></div>
+  </section>
+
+  <section>
+    <h2>Aturan risiko dan tindakan</h2>
+    <p>Kelas ditentukan dari muka air. Di bawah −0,4 m, kelas naik satu tingkat bila kelembapan &lt; 45 dan total hujan 7 hari &lt; 0,01 (satuan dataset).</p>
+    <div class="gulir" id="aturan"></div>
+  </section>
+
+  <section>
+    <h2>Ringkasan laporan</h2>
+    <p id="laporan"></p>
+    <button onclick="print()">Cetak laporan</button>
+  </section>
+
+  <section>
+    <h2>Metodologi dan keterbatasan</h2>
+    <p><b>Sumber data.</b> 192 pengamatan harian lahan gambut Sabangau, Kalimantan Tengah, dibagikan dosen dalam format CSV, berisi suhu permukaan, muka air tanah, kelembapan tanah, dan curah hujan. Tidak ada data yang dikarang.</p>
+    <p><b>Metode.</b> Nilai hilang diisi dengan interpolasi linier atau spline kubik natural. Akurasi diuji dengan menyembunyikan 10% nilai yang diketahui, lalu menghitung RMSE dan MAPE. MAPE melewati nilai nol. Proyeksi memakai regresi linier 7 titik terakhir. Kepatuhan adalah persentase hari dengan muka air di atas atau sama dengan −0,4 m.</p>
+    <p><b>Asumsi.</b> Data berjarak satu hari dan berurutan. Batas −0,65 m, −0,90 m, kelembapan 45, serta hujan 0,01 adalah pilihan penyusun, belum divalidasi dengan kejadian kebakaran.</p>
+    <p><b>Keterbatasan.</b> Aplikasi ini <b>bukan alat peringatan resmi</b>. Data hanya mewakili satu lokasi dan tidak memuat tanggal kalender maupun satuan hujan. Uji acak didominasi celah satu hari, sehingga galat pada celah panjang bisa lebih besar. Proyeksi tidak memperhitungkan hujan yang akan datang dan tidak memiliki rentang ketidakpastian.</p>
+    <p><b>Rujukan.</b> Mahdiyasa et al. (2025), Ecological Informatics, doi:10.1016/j.ecoinf.2025.103532. Taufik et al. (2022), Agricultural and Forest Meteorology. Paket peatfr (github.com/mellygsln/peatfr), dipelajari tanpa menyalin kode. Syam’ani (2025), Pemrosesan Citra Penginderaan Jauh Berbasis Python dan Google Earth Engine, Vol. 1, ULM Press: Bab II.E–F, III.D, III.H, III.J.</p>
+  </section>
+</main>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

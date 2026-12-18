@@ -6,7 +6,7 @@ Aplikasi statis HTML, CSS, JS. Pengguna sasaran: pengelola konsesi.
 Deploy: unggah ke GitHub publik, impor di Vercel, Framework Preset "Other", tanpa build command.
 
 ## Tangkapan layar
-(tambahkan screenshot desktop dan ponsel di sini)
+![halaman utama](screenshoot/image.png)
 
 ## Ringkasan
 Imputasi terbaik: **interpolasi linier** untuk semua variabel (rata-rata 30 percobaan, 10% disembunyikan).
